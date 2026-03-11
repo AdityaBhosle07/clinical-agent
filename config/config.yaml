@@ -1,0 +1,31 @@
+agent:
+  name: ClinicalWorkflowAgent
+  version: "1.0.0"
+  mode: pre_visit_intake
+
+llm:
+  model: gemini-1.5-flash
+  temperature: 0.2
+  max_tokens: 512
+
+prompts:
+  version: "1.0.0"
+
+thresholds:
+  escalation_severity: 7
+  ambiguity_confidence: 0.6
+  max_clarification_rounds: 2
+
+logging:
+  level: INFO
+  audit_log: logs/audit.jsonl
+  app_log: logs/app.log
+
+compliance:
+  phi_fields:
+    - name
+    - dob
+    - mrn
+    - phone
+    - email
+  redact_in_logs: true
